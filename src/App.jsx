@@ -3,7 +3,7 @@ import { FileUpload } from './components/FileUpload'
 import { Dashboard } from './components/Dashboard'
 import { analyzeStatement } from './lib/gemini'
 import { theme, tw } from './lib/theme'
-import { Loader2, AlertCircle, Sparkles, Trash2, Plus, Download } from 'lucide-react'
+import { Loader2, AlertCircle, Trash2, Plus, Download, Wallet } from 'lucide-react'
 
 // Simple ID generator
 const generateId = () => Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
@@ -200,11 +200,9 @@ function App() {
       <header className="border-b border-white/5 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: theme.primary }}>
-              <Sparkles size={16} className="text-white" />
-            </div>
-            <h1 className="font-bold text-base sm:text-lg tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
-              Accountant.AI
+            <Wallet size={20} style={{ color: theme.primary }} />
+            <h1 className="font-semibold text-base sm:text-lg text-white">
+              Money Tracker
             </h1>
           </div>
 
@@ -244,24 +242,14 @@ function App() {
 
       <main className="p-3 sm:p-6 md:p-12">
         {transactions.length === 0 && !loading && (
-          <div className="flex flex-col items-center justify-center min-h-[70vh] space-y-6 sm:space-y-10 animate-in fade-in zoom-in duration-500 px-1">
-            <div className="text-center space-y-4 sm:space-y-6">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full ${tw.incomeBg} border border-[${theme.primary}]/20 ${tw.income} text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-2 sm:mb-4`}>
-                <Sparkles size={12} />
-                Powered by Gemini 2.5 Flash
-              </div>
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white">
-                Your Finances,<br />
-                <span className={tw.info}>
-                  Simplified.
-                </span>
-              </h2>
-              <p className="text-slate-400 max-w-lg mx-auto text-sm sm:text-lg leading-relaxed px-2">
-                Upload your bank statement PDFs or images to instantly extract transactions and visualize your spending habits.
+          <div className="flex flex-col items-center justify-center min-h-[70vh] space-y-6 animate-in fade-in duration-300 px-4">
+            <div className="text-center max-w-md">
+              <h2 className="text-xl sm:text-2xl font-semibold text-white mb-2">Track your spending</h2>
+              <p className="text-slate-400 text-sm sm:text-base">
+                Upload bank statements and let AI extract transactions automatically.
               </p>
             </div>
-
-            <div className="w-full flex justify-center px-2">
+            <div className="w-full max-w-md">
               <FileUpload onFileSelect={processFiles} />
             </div>
 
@@ -275,20 +263,13 @@ function App() {
         )}
 
         {loading && transactions.length === 0 && (
-          <div className="flex flex-col items-center justify-center min-h-[70vh] space-y-8 animate-in fade-in duration-500">
-            <div className="relative">
-              <div className="w-20 h-20 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Sparkles size={24} className="text-blue-500/50 animate-pulse" />
-              </div>
-            </div>
-            <div className="text-center space-y-2">
-              <h3 className="text-2xl font-semibold text-white">Analyzing Statements...</h3>
-              <p className="text-slate-400">Processing file {progress.current} of {progress.total}</p>
-              {/* Progress Bar */}
-              <div className="w-64 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-2">
+          <div className="flex flex-col items-center justify-center min-h-[70vh] space-y-4">
+            <Loader2 className="w-8 h-8 text-slate-400 animate-spin" />
+            <div className="text-center">
+              <p className="text-slate-300 text-sm">Processing ({progress.current}/{progress.total})</p>
+              <div className="w-48 h-1 bg-slate-800 rounded-full overflow-hidden mt-3">
                 <div
-                  className="h-full bg-blue-500 transition-all duration-300 ease-out"
+                  className="h-full bg-slate-500 transition-all duration-300"
                   style={{ width: `${(progress.current / progress.total) * 100}%` }}
                 />
               </div>
@@ -299,16 +280,9 @@ function App() {
         {transactions.length > 0 && (
           <div className="space-y-6">
             {loading && progress.total > 0 && (
-              <div className="flex flex-col items-center justify-center p-8 bg-slate-800/50 rounded-2xl border border-slate-700/50 animate-in fade-in">
-                <Loader2 className="w-8 h-8 text-blue-500 animate-spin mb-4" />
-                <div className="text-slate-300 font-medium mb-2">Analyzing Statements...</div>
-                <div className="w-64 h-2 bg-slate-700 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-blue-500 transition-all duration-300 ease-out"
-                    style={{ width: `${(progress.current / progress.total) * 100}%` }}
-                  />
-                </div>
-                <div className="text-xs text-slate-500 mt-2">Processing file {progress.current} of {progress.total}</div>
+              <div className="flex items-center justify-center gap-3 p-4 bg-slate-800/50 rounded-xl border border-slate-700/50">
+                <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
+                <span className="text-slate-300 text-sm">Processing ({progress.current}/{progress.total})</span>
               </div>
             )}
 

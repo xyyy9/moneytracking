@@ -1,16 +1,49 @@
-# React + Vite
+# Money Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal finance tool that uses AI to extract transactions from bank statements.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Upload bank statements (PDF, CSV, images)
+- AI-powered transaction extraction using Google Gemini
+- Interactive dashboard with spending charts and heatmap
+- Transaction categorization and editing
+- Account management and merging
+- Export/import data as JSON
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Install dependencies
 
-## Expanding the ESLint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 2. Get a Gemini API Key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/apikey)
+2. Create a new API key
+
+### 3. Configure environment
+
+Create a `.env` file in the project root:
+
+```
+VITE_GEMINI_API_KEY=your_api_key_here
+```
+
+### 4. Run the app
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+## Build for production
+
+```bash
+npm run build
+```
+
+Output will be in the `dist/` folder.
